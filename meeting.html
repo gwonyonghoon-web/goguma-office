@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f6f1e9" />
+  <title>고구마의 피클 회의실</title>
+  <style>
+    :root {
+      --bg: #f6f1e9;
+      --surface: #ffffff;
+      --surface-soft: #faf6f0;
+      --text: #1f1c18;
+      --text-muted: #766e64;
+      --border: rgba(45, 34, 22, 0.08);
+      --shadow: 0 10px 28px rgba(45, 34, 22, 0.07);
+      --accent: #e44d42;
+      --accent-soft: #fde8e6;
+      --chip-active: #1f1c18;
+      --chip-active-text: #ffffff;
+    }
+    body.dark {
+      --bg: #151412;
+      --surface: #201e1b;
+      --surface-soft: #282521;
+      --text: #f5f2ed;
+      --text-muted: #a69d91;
+      --border: rgba(255, 245, 230, 0.09);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      --accent: #f25f54;
+      --accent-soft: rgba(242, 95, 84, 0.16);
+      --chip-active: #f5f2ed;
+      --chip-active-text: #151412;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+    }
+    .app { max-width: 480px; margin: 0 auto; padding: 14px 16px 32px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, #ff6b5f, #d93b30);
+      color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 18px;
+      box-shadow: 0 4px 10px rgba(228, 77, 66, 0.28);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 800; color: var(--text-muted);
+    }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); } 50% { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); } }
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 15px; cursor: pointer; display: grid; place-items: center;
+    }
+
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px;
+      border-radius: 14px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .mode-link {
+      text-align: center; text-decoration: none; padding: 8px 10px; border-radius: 10px;
+      font-size: 13px; font-weight: 800; color: var(--text-muted);
+    }
+    .mode-link.active { background: var(--chip-active); color: var(--chip-active-text); }
+
+    .stage-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 12px; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .stage-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 2px 4px 10px; font-size: 12px; font-weight: 700; color: var(--text-muted);
+    }
+    .canvas-wrap {
+      position: relative; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: #f3e8d8; touch-action: manipulation;
+    }
+    canvas { display: block; width: 100%; height: auto; cursor: pointer; }
+    .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl-btn {
+      padding: 10px 8px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text); font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .ctrl-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    .roster-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .section-title { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 10px; }
+    .char-chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .char-chips::-webkit-scrollbar { display: none; }
+    .char-chip {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .char-chip.selected { background: var(--text); color: var(--bg); border-color: transparent; }
+
+    .agenda-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .agenda-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); cursor: pointer;
+    }
+    .agenda-title { font-size: 13.5px; font-weight: 800; margin-bottom: 2px; }
+    .agenda-sub { font-size: 12px; color: var(--text-muted); }
+    .agenda-tag {
+      flex: 0 0 auto; font-size: 11px; font-weight: 800; padding: 4px 9px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    }
+    .footer { text-align: center; font-size: 11.5px; color: var(--text-muted); margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">ㄱ</div>
+        <span>고구마의 피클 회의실</span>
+      </div>
+      <div class="topbar-right">
+        <div class="live-pill"><span class="dot-live"></span> LIVE 회의 중</div>
+        <button class="theme-btn" id="themeBtn" aria-label="테마 전환">🌙</button>
+      </div>
+    </header>
+
+    <div class="mode-switch">
+      <a class="mode-link" href="index.html">🏢 비서실 현황판</a>
+      <a class="mode-link active" href="meeting.html">🐾 피클 회의실</a>
+    </div>
+
+    <section class="stage-card">
+      <div class="stage-head">
+        <span>🐾 캐릭터나 바닥을 탭하면 움직여요!</span>
+        <span id="modeLabel">자유 산책 모드</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="roomCanvas" width="840" height="720"></canvas>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" id="btnMeet">💬 다 같이 회의</button>
+        <button class="ctrl-btn active" id="btnRoam">🚶 자유롭게 이동</button>
+        <button class="ctrl-btn" id="btnCheer">🎉 모두 점프!</button>
+      </div>
+    </section>
+
+    <section class="roster-card">
+      <div class="section-title">MEETING MEMBERS · 탭해서 이동시킬 멤버 선택</div>
+      <div class="char-chips" id="charChips"></div>
+
+      <div class="agenda-list">
+        <div class="agenda-item" data-topic="mounjaro">
+          <div>
+            <div class="agenda-title">📦 해외 배송 수령 안건</div>
+            <div class="agenda-sub">12/3 도착 예정 · 수령인 이름 표기 확인</div>
+          </div>
+          <span class="agenda-tag">안건 브리핑</span>
+        </div>
+        <div class="agenda-item" data-topic="mail">
+          <div>
+            <div class="agenda-title">📬 메일·보안 체크</div>
+            <div class="agenda-sub">아침 스캔 정상 · 비밀번호 보안 점검</div>
+          </div>
+          <span class="agenda-tag">안건 브리핑</span>
+        </div>
+        <div class="agenda-item" data-topic="life">
+          <div>
+            <div class="agenda-title">✨ 생활 자동화·정기구독</div>
+            <div class="agenda-sub">구독 정리 · 시험 접수 · 자동이체</div>
+          </div>
+          <span class="agenda-tag">안건 브리핑</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">용훈 님 전용 피클 회의실 · 캐릭터를 누르면 대사가 바뀌어요</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("roomCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = 840, H = 720;
+    let mode = "roam";
+    let selectedId = "goguma";
+    let particles = [];
+
+    const characters = [
+      { id: "goguma", name: "고구마", emoji: "🍠", x: 420, y: 235, tx: 420, ty: 235, seatX: 420, seatY: 225, speed: 2.1, bounce: 0, jumpV: 0, jumpY: 0,
+        lines: ["용훈 님, 오늘 회의 시작할게요!", "12/3 수령지 도착 예정이에요!", "수령인 이름 순서 꼭 확인해 주세요!", "다들 자리 잡고 집중~!"],
+        bubble: "용훈 님, 오늘 회의 시작할게요!", bubbleTimer: 220 },
+      { id: "bunny", name: "토끼", emoji: "🐰", x: 210, y: 365, tx: 220, ty: 360, seatX: 235, seatY: 365, speed: 2.4, bounce: 1.2, jumpV: 0, jumpY: 0,
+        lines: ["물류 거점 통과 완료!", "12/4 일정 시간도 넉넉해요!", "당근 메모지에 다 적어 뒀어요 🥕", "총총총... 다음 확인 준비 중!"],
+        bubble: "물류 거점 통과! 12/3 도착!", bubbleTimer: 180 },
+      { id: "bear", name: "곰돌이", emoji: "🐻", x: 615, y: 375, tx: 600, ty: 380, seatX: 605, seatY: 365, speed: 1.6, bounce: 2.4, jumpV: 0, jumpY: 0,
+        lines: ["보안 안내 확인하셨어요? 🛡️", "주문 상품 출고 기다리는 중~", "커피 한 잔 마시며 지켜보고 있어요 ☕", "보안은 제가 든든하게 지킬게요!"],
+        bubble: "커피 마시며 대기 중~", bubbleTimer: 160 },
+      { id: "fox", name: "여우", emoji: "🦊", x: 265, y: 530, tx: 280, ty: 525, seatX: 295, seatY: 505, speed: 2.2, bounce: 3.1, jumpV: 0, jumpY: 0,
+        lines: ["메일함 전체 스캔 끝!", "미회신 발신 메일 0건 깔끔해요 ✨", "내일 새벽 05:26에도 출근할게요!", "광고 메일 싹 정리하고 싶다~"],
+        bubble: "메일함 스캔 끝!", bubbleTimer: 190 },
+      { id: "cat", name: "냥이", emoji: "🐱", x: 565, y: 530, tx: 550, ty: 525, seatX: 545, seatY: 505, speed: 2.3, bounce: 4.5, jumpV: 0, jumpY: 0,
+        lines: ["안 쓰는 구독 해지해 드릴까요? 🐾", "시험 일정 찾아볼까냥~", "공과금 자동이체도 걸어 두면 편해요!", "야옹~ 오늘도 화이팅!"],
+        bubble: "구독 정리해 드릴까요냥?", bubbleTimer: 170 }
+    ];
+
+    const chipsEl = document.getElementById("charChips");
+    function renderChips() {
+      chipsEl.innerHTML = characters.map(c => `
+        <button class="char-chip ${c.id === selectedId ? "selected" : ""}" data-id="${c.id}">
+          <span>${c.emoji}</span><span>${c.name}</span>
+        </button>
+      `).join("");
+      chipsEl.querySelectorAll(".char-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedId = btn.dataset.id;
+          const ch = characters.find(x => x.id === selectedId);
+          ch.jumpV = -7;
+          ch.bubble = ch.lines[Math.floor(Math.random() * ch.lines.length)];
+          ch.bubbleTimer = 180;
+          renderChips();
+        });
+      });
+    }
+    renderChips();
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+
+    function drawRoom() {
+      ctx.fillStyle = "#efe4d4"; ctx.fillRect(0, 0, W, 175);
+      ctx.fillStyle = "#f5ead8"; ctx.fillRect(0, 175, W, H - 175);
+      ctx.strokeStyle = "rgba(179, 141, 99, 0.16)"; ctx.lineWidth = 2;
+      for (let y = 215; y < H; y += 52) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.fillStyle = "#e6d6c1"; ctx.beginPath(); ctx.ellipse(420, 385, 250, 145, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#d5bfa4"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = "#bfe3f7"; roundRect(45, 24, 155, 115, 14); ctx.fill();
+      ctx.strokeStyle = "#c89e72"; ctx.lineWidth = 7; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(122, 24); ctx.lineTo(122, 139); ctx.moveTo(45, 82); ctx.lineTo(200, 82); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; roundRect(270, 22, 300, 118, 12); ctx.fill();
+      ctx.strokeStyle = "#b89672"; ctx.lineWidth = 6; ctx.stroke();
+      ctx.fillStyle = "#334155"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("📋 오늘의 회의 안건", 420, 56);
+      ctx.font = "16px sans-serif"; ctx.fillStyle = "#64748b";
+      ctx.fillText("1. 해외 배송 12/3 도착 · 이름 확인", 420, 86);
+      ctx.fillText("2. 메일 스캔 & 생활 자동화", 420, 114);
+      ctx.fillStyle = "#d97757"; roundRect(705, 108, 56, 48, 8); ctx.fill();
+      ctx.fillStyle = "#4f9d69"; ctx.beginPath();
+      ctx.ellipse(720, 86, 18, 28, -0.4, 0, Math.PI * 2);
+      ctx.ellipse(746, 86, 18, 28, 0.4, 0, Math.PI * 2);
+      ctx.ellipse(733, 74, 14, 30, 0, 0, Math.PI * 2); ctx.fill();
+      [[420, 255], [270, 365], [570, 365], [320, 480], [520, 480]].forEach(([cx, cy]) => {
+        ctx.fillStyle = "#cbb39c"; ctx.beginPath(); ctx.ellipse(cx, cy, 30, 22, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#a68b72"; ctx.lineWidth = 2.5; ctx.stroke();
+      });
+      ctx.fillStyle = "rgba(0,0,0,0.08)"; ctx.beginPath(); ctx.ellipse(420, 382, 148, 84, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#d4a373"; ctx.beginPath(); ctx.ellipse(420, 365, 145, 80, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#a9794c"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = "#e2e8f0"; roundRect(388, 326, 56, 36, 5); ctx.fill();
+      ctx.fillStyle = "#38bdf8"; roundRect(393, 330, 46, 26, 3); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(485, 362, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#6f4e37"; ctx.beginPath(); ctx.arc(485, 362, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fef08a"; roundRect(326, 362, 34, 42, 4); ctx.fill();
+    }
+
+    function drawFace(ox, oy, cheekColor) {
+      ctx.fillStyle = "#1f1c18"; ctx.beginPath();
+      ctx.arc(ox - 9, oy - 2, 3.2, 0, Math.PI * 2); ctx.arc(ox + 9, oy - 2, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = cheekColor; ctx.globalAlpha = 0.5; ctx.beginPath();
+      ctx.ellipse(ox - 15, oy + 5, 4.5, 2.5, 0, 0, Math.PI * 2); ctx.ellipse(ox + 15, oy + 5, 4.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1; ctx.strokeStyle = "#1f1c18"; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.arc(ox, oy + 4, 4, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+    }
+
+    function drawCharacter(c) {
+      const moving = Math.hypot(c.tx - c.x, c.ty - c.y) > 3;
+      const stepBob = moving ? Math.abs(Math.sin(c.bounce)) * 8 : Math.sin(c.bounce * 0.5) * 2;
+      const px = c.x, py = c.y - stepBob + c.jumpY;
+
+      ctx.fillStyle = "rgba(0,0,0,0.12)"; ctx.beginPath(); ctx.ellipse(c.x, c.y + 28, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
+      if (c.id === selectedId) {
+        ctx.strokeStyle = "#e44d42"; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.ellipse(c.x, c.y + 28, 31, 13, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.save(); ctx.translate(px, py);
+
+      if (c.id === "goguma") {
+        ctx.fillStyle = "#e44d42"; ctx.strokeStyle = "#b82920"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-26, -24); ctx.lineTo(18, -24); ctx.quadraticCurveTo(30, -24, 30, -12);
+        ctx.lineTo(30, 20); ctx.quadraticCurveTo(30, 30, 18, 30); ctx.quadraticCurveTo(6, 30, 6, 18);
+        ctx.lineTo(6, -2); ctx.lineTo(-26, -2); ctx.quadraticCurveTo(-36, -2, -36, -13);
+        ctx.quadraticCurveTo(-36, -24, -26, -24); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#1f1c18"; ctx.beginPath(); ctx.arc(-8, -13, 3.2, 0, Math.PI * 2); ctx.arc(12, -13, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(2, -9, 5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = "#1f1c18"; ctx.lineWidth = 2.2; ctx.stroke();
+      } else if (c.id === "bunny") {
+        ctx.fillStyle = "#fff8f6"; ctx.strokeStyle = "#e2c6c0"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(-11, -34, 7, 18, -0.15, 0, Math.PI * 2); ctx.ellipse(11, -34, 7, 18, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#f9a8d4"; ctx.beginPath(); ctx.ellipse(-11, -34, 3.5, 11, -0.15, 0, Math.PI * 2); ctx.ellipse(11, -34, 3.5, 11, 0.15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff8f6"; ctx.beginPath(); ctx.arc(0, 2, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawFace(0, 2, "#fda4af");
+      } else if (c.id === "bear") {
+        ctx.fillStyle = "#a9714b"; ctx.strokeStyle = "#7c4f31"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(-18, -20, 9, 0, Math.PI * 2); ctx.arc(18, -20, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 2, 27, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#e6ccb2"; ctx.beginPath(); ctx.ellipse(0, 9, 12, 9, 0, 0, Math.PI * 2); ctx.fill();
+        drawFace(0, 0, "#f59e0b");
+      } else if (c.id === "fox") {
+        ctx.fillStyle = "#f97316"; ctx.strokeStyle = "#c2410c"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(-22, -10); ctx.lineTo(-16, -34); ctx.lineTo(-4, -18); ctx.closePath();
+        ctx.moveTo(22, -10); ctx.lineTo(16, -34); ctx.lineTo(4, -18); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 2, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fff7ed"; ctx.beginPath(); ctx.ellipse(-10, 12, 12, 10, 0, 0, Math.PI * 2); ctx.ellipse(10, 12, 12, 10, 0, 0, Math.PI * 2); ctx.fill();
+        drawFace(0, 0, "#fb7185");
+      } else if (c.id === "cat") {
+        ctx.fillStyle = "#fef3c7"; ctx.strokeStyle = "#d97706"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(-22, -8); ctx.lineTo(-18, -32); ctx.lineTo(-4, -18); ctx.closePath();
+        ctx.moveTo(22, -8); ctx.lineTo(18, -32); ctx.lineTo(4, -18); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 2, 25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawFace(0, 2, "#fda4af");
+      }
+
+      ctx.fillStyle = "rgba(31, 28, 24, 0.78)"; roundRect(-28, 34, 56, 20, 10); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(c.name, 0, 48);
+      ctx.restore();
+
+      if (c.bubbleTimer > 0 && c.bubble) {
+        ctx.save(); ctx.font = "bold 14px sans-serif";
+        const tw = ctx.measureText(c.bubble).width;
+        const bw = Math.min(260, tw + 26), bh = 34;
+        const bx = Math.max(12, Math.min(W - bw - 12, px - bw / 2));
+        const by = Math.max(10, py - 84);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.96)"; roundRect(bx, by, bw, bh, 14); ctx.fill();
+        ctx.strokeStyle = "rgba(31, 28, 24, 0.14)"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#1f1c18"; ctx.textAlign = "center"; ctx.fillText(c.bubble, bx + bw / 2, by + 22);
+        ctx.restore();
+      }
+    }
+
+    function spawnSparkle(x, y) {
+      const emojis = ["✨", "💛", "🎉", "⭐"];
+      for (let i = 0; i < 6; i++) {
+        particles.push({ x: x + (Math.random() - 0.5) * 40, y: y - 10, vy: -1.5 - Math.random() * 2, life: 45, char: emojis[Math.floor(Math.random() * emojis.length)] });
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      drawRoom();
+      characters.forEach(c => {
+        const dx = c.tx - c.x, dy = c.ty - c.y, dist = Math.hypot(dx, dy);
+        if (dist > 3) {
+          c.x += (dx / dist) * c.speed; c.y += (dy / dist) * c.speed; c.bounce += 0.25;
+        } else {
+          c.bounce += 0.06;
+          if (mode === "roam" && Math.random() < 0.008) {
+            let nx, ny;
+            do { nx = 90 + Math.random() * (W - 180); ny = 215 + Math.random() * (H - 275); }
+            while (Math.hypot((nx - 420) / 170, (ny - 365) / 100) < 1);
+            c.tx = nx; c.ty = ny;
+          }
+        }
+        if (c.jumpY < 0 || c.jumpV !== 0) {
+          c.jumpY += c.jumpV; c.jumpV += 0.65;
+          if (c.jumpY >= 0) { c.jumpY = 0; c.jumpV = 0; }
+        }
+        if (c.bubbleTimer > 0) c.bubbleTimer--;
+      });
+      [...characters].sort((a, b) => a.y - b.y).forEach(drawCharacter);
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.y += p.vy; p.life--;
+        ctx.save(); ctx.globalAlpha = Math.min(1, p.life / 20); ctx.font = "20px sans-serif"; ctx.textAlign = "center"; ctx.fillText(p.char, p.x, p.y); ctx.restore();
+      });
+      requestAnimationFrame(loop);
+    }
+
+    canvas.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (W / rect.width);
+      const y = (e.clientY - rect.top) * (H / rect.height);
+      const hit = characters.find(c => Math.hypot(c.x - x, c.y - y) < 42);
+      if (hit) {
+        selectedId = hit.id; hit.jumpV = -8;
+        hit.bubble = hit.lines[Math.floor(Math.random() * hit.lines.length)]; hit.bubbleTimer = 200;
+        spawnSparkle(hit.x, hit.y); renderChips();
+      } else {
+        const target = characters.find(c => c.id === selectedId);
+        target.tx = Math.max(60, Math.min(W - 60, x)); target.ty = Math.max(200, Math.min(H - 55, y));
+      }
+    });
+
+    const btnMeet = document.getElementById("btnMeet");
+    const btnRoam = document.getElementById("btnRoam");
+    const btnCheer = document.getElementById("btnCheer");
+    const modeLabel = document.getElementById("modeLabel");
+
+    btnMeet.addEventListener("click", () => {
+      mode = "meet"; btnMeet.classList.add("active"); btnRoam.classList.remove("active");
+      modeLabel.textContent = "회의 집중 모드";
+      characters.forEach((c, idx) => {
+        c.tx = c.seatX; c.ty = c.seatY;
+        setTimeout(() => { c.bubble = c.lines[0]; c.bubbleTimer = 210; }, idx * 450);
+      });
+    });
+
+    btnRoam.addEventListener("click", () => {
+      mode = "roam"; btnRoam.classList.add("active"); btnMeet.classList.remove("active");
+      modeLabel.textContent = "자유 산책 모드";
+    });
+
+    btnCheer.addEventListener("click", () => {
+      characters.forEach((c, idx) => {
+        setTimeout(() => { c.jumpV = -9; c.bubble = "화이팅! 🎉"; c.bubbleTimer = 140; spawnSparkle(c.x, c.y); }, idx * 80);
+      });
+    });
+
+    const TOPIC_LINES = {
+      mounjaro: { goguma: "해외 배송 12/3 도착 예정이에요!", bunny: "수령인 이름 순서 꼭 확인!", bear: "임시 숙소 예약은 취소 완료!", fox: "가족 비서들에게도 공유 끝!", cat: "12/4 잘 다녀오세요냥!" },
+      mail: { goguma: "오늘 아침 메일 스캔 이상 무!", fox: "INBOX 2건, 미회신 0건이에요!", bear: "비밀번호 보안 점검해 주세요 🛡️", bunny: "주문 상품 출고 기다려요!", cat: "12시간마다 계속 지켜볼게요!" },
+      life: { goguma: "생활 자동화도 맡겨만 주세요!", cat: "안 쓰는 정기구독 정리할까요냥?", bunny: "자격증 실기 일정도 찾아봐요!", bear: "공과금 자동이체 걸어 두면 편해요!", fox: "광고 메일함도 싹 비워 드릴게요!" }
+    };
+
+    document.querySelectorAll(".agenda-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const topic = item.dataset.topic;
+        mode = "meet"; btnMeet.classList.add("active"); btnRoam.classList.remove("active");
+        modeLabel.textContent = "안건 브리핑 중";
+        const lines = TOPIC_LINES[topic];
+        characters.forEach((c, idx) => {
+          c.tx = c.seatX; c.ty = c.seatY;
+          setTimeout(() => { c.jumpV = -6; c.bubble = lines[c.id]; c.bubbleTimer = 240; }, idx * 350);
+        });
+      });
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    loop();
+  </script>
+</body>
+</html>

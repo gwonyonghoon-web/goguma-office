@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f6f3ee" />
+  <title>고구마의 비서실</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf7f2;
+      --card-grad: linear-gradient(155deg, #fffaf3 0%, #f9ede2 100%);
+      --text: #1f1c18;
+      --text-muted: #766e64;
+      --border: rgba(45, 34, 22, 0.08);
+      --shadow: 0 10px 28px rgba(45, 34, 22, 0.06);
+      --accent: #e44d42;
+      --accent-soft: #fde8e6;
+      --chip-bg: #ffffff;
+      --chip-active: #1f1c18;
+      --chip-active-text: #ffffff;
+      --highlight: #ffe699;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --blue: #2563eb;
+    }
+
+    body.dark {
+      --bg: #151412;
+      --surface: #201e1b;
+      --surface-soft: #282521;
+      --card-grad: linear-gradient(155deg, #27221d 0%, #1f1a16 100%);
+      --text: #f5f2ed;
+      --text-muted: #a69d91;
+      --border: rgba(255, 245, 230, 0.09);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+      --accent: #f25f54;
+      --accent-soft: rgba(242, 95, 84, 0.16);
+      --chip-bg: #26231f;
+      --chip-active: #f5f2ed;
+      --chip-active-text: #151412;
+      --highlight: rgba(250, 204, 21, 0.25);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 16px 36px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ff6b5f, #d93b30);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(228, 77, 66, 0.3);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .snapshot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .mode-link {
+      text-align: center;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .mode-link.active {
+      background: var(--chip-active);
+      color: var(--chip-active-text);
+    }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn .cnt { font-size: 11.5px; opacity: 0.7; font-weight: 700; }
+    .tab-btn.active {
+      background: var(--chip-active);
+      color: var(--chip-active-text);
+      border-color: transparent;
+    }
+
+    /* Workspace Hero Card */
+    .workspace-card {
+      background: var(--card-grad);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.32;
+    }
+    .hl {
+      background: linear-gradient(transparent 52%, var(--highlight) 52%);
+      padding: 0 3px;
+    }
+    .hero-sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot.green { background: var(--green); }
+    .dot.amber { background: var(--amber); }
+    .dot.red { background: var(--red); }
+
+    .next-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(168, 128, 86, 0.08);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .next-badge {
+      background: #b5835a;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .part-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .part-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .part-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .part-btn .left { display: flex; align-items: center; gap: 6px; }
+    .part-btn .num { color: var(--text-muted); font-size: 12.5px; }
+
+    /* Office Map Card */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .map-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+    .map-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .map-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #f5ead9;
+      border: 1px solid var(--border);
+    }
+    body.dark .map-stage { background: #241f1a; }
+    .map-svg { display: block; width: 100%; height: auto; }
+
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.94);
+      color: #1f1c18;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pin.active {
+      background: #1f1c18;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .pin .pin-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+    .pin.warn .pin-dot { background: #f59e0b; }
+
+    /* Detail Section */
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .detail-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .detail-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .task-item {
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .task-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .task-name { font-size: 14px; font-weight: 800; }
+    .badge {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge.live { background: rgba(37, 99, 235, 0.12); color: var(--blue); }
+    .badge.warn { background: rgba(217, 119, 6, 0.14); color: var(--amber); }
+    .badge.done { background: rgba(22, 163, 74, 0.12); color: var(--green); }
+    .badge.offer { background: var(--accent-soft); color: var(--accent); }
+    .task-desc { margin: 0; font-size: 12.8px; color: var(--text-muted); line-height: 1.5; }
+    .task-meta { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-muted); opacity: 0.85; }
+
+    .footer { text-align: center; margin-top: 18px; font-size: 11.5px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">ㄱ</div>
+        <span>고구마의 비서실</span>
+      </div>
+      <div class="topbar-right">
+        <div class="snapshot-pill"><span class="dot-live"></span> SNAPSHOT · 11.30</div>
+        <button class="theme-btn" id="themeBtn" aria-label="테마 전환">🌙</button>
+      </div>
+    </header>
+
+    <div class="mode-switch">
+      <a class="mode-link active" href="index.html">🏢 비서실 현황판</a>
+      <a class="mode-link" href="meeting.html">🐾 피클 회의실</a>
+    </div>
+
+    <nav class="tabs" id="topTabs">
+      <button class="tab-btn active" data-part="all">오피스 <span class="cnt">14</span></button>
+      <button class="tab-btn" data-part="mounjaro">📦 배송·수령 <span class="cnt">4</span></button>
+      <button class="tab-btn" data-part="mail">📬 메일·자동화 <span class="cnt">3</span></button>
+      <button class="tab-btn" data-part="shopping">🛡️ 쇼핑·보안 <span class="cnt">3</span></button>
+      <button class="tab-btn" data-part="offers">✨ 탐색·생활 제안 <span class="cnt">4</span></button>
+    </nav>
+
+    <section class="workspace-card">
+      <div class="eyebrow">— WORKSPACE</div>
+      <h1 class="hero-title">용훈 님, 오늘 챙길 <span class="hl">4개 파트</span>가 준비돼 있어요</h1>
+      <p class="hero-sub">지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
+
+      <div class="status-row">
+        <span class="status-chip"><span class="dot green"></span> 가동 4파트</span>
+        <span class="status-chip"><span class="dot amber"></span> 12/3 배송 도착</span>
+        <span class="status-chip"><span class="dot red"></span> 수령인 이름 확인</span>
+      </div>
+
+      <div class="next-bar">
+        <span class="next-badge">NEXT</span>
+        <span>12/3(목) · 배송 도착 예정 · 3일 남음</span>
+      </div>
+
+      <div class="part-grid" id="partGrid">
+        <button class="part-btn active" data-part="mounjaro">
+          <span class="left">📦 배송·수령</span><span class="num">4</span>
+        </button>
+        <button class="part-btn" data-part="mail">
+          <span class="left">📬 메일·자동화</span><span class="num">3</span>
+        </button>
+        <button class="part-btn" data-part="shopping">
+          <span class="left">🛡️ 쇼핑·보안</span><span class="num">3</span>
+        </button>
+        <button class="part-btn" data-part="offers">
+          <span class="left">✨ 탐색·생활 제안</span><span class="num">4</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="map-card">
+      <div class="map-header">
+        <span class="map-title">OFFICE MAP · 4 ROOMS</span>
+        <span class="map-hint">핀을 눌러 이동</span>
+      </div>
+
+      <div class="map-stage">
+        <svg class="map-svg" viewBox="0 0 600 540" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7efe4"/><stop offset="100%" stop-color="#eadbca"/>
+            </linearGradient>
+            <linearGradient id="wallR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#efe3d3"/><stop offset="100%" stop-color="#e0cdb7"/>
+            </linearGradient>
+            <linearGradient id="floorG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d8b994"/><stop offset="100%" stop-color="#c39f76"/>
+            </linearGradient>
+            <linearGradient id="gogumaRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff6b60"/><stop offset="100%" stop-color="#d9382e"/>
+            </linearGradient>
+            <linearGradient id="sunbeam" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,244,200,0.45)"/><stop offset="100%" stop-color="rgba(255,244,200,0)"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="540" fill="#f5ead9"/>
+          <polygon points="300,490 540,360 300,230 60,360" fill="url(#floorG)" stroke="#b38d63" stroke-width="4"/>
+          <polygon points="60,360 300,490 300,515 60,385" fill="#b48d63"/>
+          <polygon points="300,490 540,360 540,385 300,515" fill="#9a754e"/>
+          <polygon points="60,360 300,230 300,60 60,190" fill="url(#wallL)" stroke="#d9c6b0" stroke-width="3"/>
+          <polygon points="300,230 540,360 540,190 300,60" fill="url(#wallR)" stroke="#d2bda5" stroke-width="3"/>
+          <polygon points="105,295 215,235 215,125 105,185" fill="#bfe3f7" stroke="#c89e72" stroke-width="6"/>
+          <line x1="160" y1="155" x2="160" y2="265" stroke="#c89e72" stroke-width="4"/>
+          <line x1="105" y1="240" x2="215" y2="180" stroke="#c89e72" stroke-width="4"/>
+          <polygon points="105,295 215,235 360,360 220,410" fill="url(#sunbeam)"/>
+          <polygon points="335,235 470,308 470,175 335,102" fill="#c79b6d" stroke="#a67c52" stroke-width="3"/>
+          <line x1="335" y1="148" x2="470" y2="221" stroke="#a67c52" stroke-width="4"/>
+          <line x1="335" y1="192" x2="470" y2="265" stroke="#a67c52" stroke-width="4"/>
+          <polygon points="348,142 362,150 362,118 348,110" fill="#ef6b5b"/>
+          <polygon points="364,151 378,158 378,124 364,117" fill="#4f9d69"/>
+          <polygon points="380,159 396,168 396,136 380,127" fill="#eab308"/>
+          <polygon points="402,171 416,178 416,144 402,137" fill="#3b82f6"/>
+          <polygon points="355,187 372,196 372,165 355,156" fill="#f97316"/>
+          <polygon points="374,197 390,206 390,172 374,163" fill="#6366f1"/>
+          <ellipse cx="300" cy="375" rx="125" ry="65" fill="#e9dcc9" stroke="#d9c6b0" stroke-width="2"/>
+          <ellipse cx="330" cy="315" rx="34" ry="20" fill="#d9c5b2"/>
+          <path d="M308,265 Q335,245 362,272 L355,315 L305,305 Z" fill="#cbb39c"/>
+          <g transform="translate(278, 222)">
+            <ellipse cx="42" cy="108" rx="36" ry="12" fill="rgba(0,0,0,0.08)"/>
+            <path d="M12,18 C12,6 22,0 34,0 L74,0 C88,0 96,10 96,24 L96,86 C96,98 86,106 74,106 C62,106 54,98 54,86 L54,40 L34,40 C22,40 12,32 12,20 Z" fill="url(#gogumaRed)" stroke="#b82920" stroke-width="2.5"/>
+            <path d="M24,10 L70,10" stroke="rgba(255,255,255,0.45)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="48" cy="22" r="4.2" fill="#1f1c18"/><circle cx="72" cy="22" r="4.2" fill="#1f1c18"/>
+            <circle cx="49.3" cy="20.7" r="1.3" fill="#ffffff"/><circle cx="73.3" cy="20.7" r="1.3" fill="#ffffff"/>
+            <path d="M55,29 Q60,34 65,29" fill="none" stroke="#1f1c18" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="40" cy="26" rx="4" ry="2.3" fill="rgba(255,200,200,0.55)"/><ellipse cx="80" cy="26" rx="4" ry="2.3" fill="rgba(255,200,200,0.55)"/>
+          </g>
+          <polygon points="180,350 320,275 405,320 265,395" fill="#d9ad7c" stroke="#b38454" stroke-width="3"/>
+          <polygon points="180,350 265,395 265,410 180,365" fill="#bc8e5e"/>
+          <polygon points="265,395 405,320 405,335 265,410" fill="#a27548"/>
+          <rect x="190" y="365" width="10" height="48" fill="#a27548" rx="3"/>
+          <rect x="260" y="405" width="10" height="48" fill="#8c6239" rx="3"/>
+          <rect x="385" y="335" width="10" height="48" fill="#8c6239" rx="3"/>
+          <polygon points="255,342 305,315 340,334 290,361" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="255,342 290,361 290,322 255,303" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="260,338 285,352 285,325 260,311" fill="#38bdf8" opacity="0.75"/>
+          <ellipse cx="220" cy="340" rx="12" ry="6" fill="#f59e0b"/>
+          <path d="M220,340 L212,300 L234,288" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="225,282 248,295 234,306 218,295" fill="#fbbf24"/>
+          <g transform="translate(445, 360)">
+            <ellipse cx="22" cy="48" rx="20" ry="9" fill="rgba(0,0,0,0.08)"/>
+            <polygon points="8,24 36,24 32,48 12,48" fill="#d97757"/><ellipse cx="22" cy="24" rx="14" ry="5" fill="#9c4a30"/>
+            <path d="M22,22 Q6,4 16,-8 Q24,6 22,22" fill="#4f9d69"/>
+            <path d="M22,22 Q38,2 30,-10 Q20,6 22,22" fill="#3d8556"/>
+            <path d="M22,22 Q22,-14 22,-18 Q28,-4 22,22" fill="#63b57d"/>
+          </g>
+        </svg>
+
+        <button class="pin" data-part="mail" style="left: 34%; top: 38%;">
+          <span>📬</span><span>메일·자동화</span><span class="pin-dot"></span>
+        </button>
+        <button class="pin" data-part="offers" style="left: 71%; top: 34%;">
+          <span>✨</span><span>탐색·생활 제안</span><span class="pin-dot"></span>
+        </button>
+        <button class="pin active warn" data-part="mounjaro" style="left: 48%; top: 67%;">
+          <span>📦</span><span>배송·수령</span><span class="pin-dot"></span>
+        </button>
+        <button class="pin warn" data-part="shopping" style="left: 74%; top: 82%;">
+          <span>🛡️</span><span>쇼핑·보안</span><span class="pin-dot"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="detail-card" id="detailPanel"></section>
+
+    <div class="footer">
+      마지막 업데이트: 2026-11-30 15:32 KST · 고구마가 관리 중이에요
+    </div>
+  </div>
+
+  <script>
+    const PARTS = {
+      mounjaro: {
+        icon: "📦",
+        title: "배송·수령",
+        items: [
+          {
+            name: "해외 배송 수송 중 (12/3 도착 예정)",
+            badge: "수송 중",
+            badgeClass: "live",
+            desc: "11/29 발송 후 주요 물류 거점을 통과해 이동 중이에요. 12/3(목) 수령지 도착 예정이에요.",
+            meta: "11/30 오후 전산 재확인 완료"
+          },
+          {
+            name: "수령인 영문명 표기 확인",
+            badge: "확인 필요",
+            badgeClass: "warn",
+            desc: "발송 안내의 수령인 영문명 순서가 다르게 등록돼 있어 발송처 확인이 필요해요.",
+            meta: "12/4(금) 수령 일정 전 확인"
+          },
+          {
+            name: "가족 비서 현황 공유",
+            badge: "공유 완료",
+            badgeClass: "done",
+            desc: "공유 동의된 가족 비서에게 송장 번호를 제외한 현재 이동 단계와 12/3 도착 예정 소식을 전해 뒀어요.",
+            meta: "11/30 오후 전달 완료"
+          },
+          {
+            name: "임시 숙소 예약 취소",
+            badge: "완료",
+            badgeClass: "done",
+            desc: "임시 예약이 취소되어 11/30 오전 취소 확인 일정도 정리했어요.",
+            meta: "11/29 처리 완료"
+          }
+        ]
+      },
+      mail: {
+        icon: "📬",
+        title: "메일·자동화",
+        items: [
+          {
+            name: "매일 아침 05:26 브리핑",
+            badge: "가동 중",
+            badgeClass: "live",
+            desc: "연결된 메일함 전체를 스캔하고 오늘 날씨와 챙길 일정을 정리해 드려요.",
+            meta: "다음 실행: 12/1(화) 05:26"
+          },
+          {
+            name: "12시간 주기 백그라운드 점검",
+            badge: "가동 중",
+            badgeClass: "live",
+            desc: "중요한 메일이나 결제 알림, 놓치기 쉬운 회신 건이 새로 들어오면 먼저 확인해 드려요.",
+            meta: "오늘 오전 점검 완료"
+          },
+          {
+            name: "오늘(11/30) 아침 스캔 결과",
+            badge: "완료",
+            badgeClass: "done",
+            desc: "신규 INBOX 2건·프로모션 2건 확인 완료. 최근 7일 미회신 발신 메일은 0건이에요.",
+            meta: "11/30 05:28 스캔"
+          }
+        ]
+      },
+      shopping: {
+        icon: "🛡️",
+        title: "쇼핑·보안",
+        items: [
+          {
+            name: "개인정보 유출 안내 확인",
+            badge: "주의",
+            badgeClass: "warn",
+            desc: "최근 수신된 유출 안내 메일 건은 사칭 연락에 주의하시고 비밀번호 변경을 권해 드려요.",
+            meta: "11/28 안내 메일 수신"
+          },
+          {
+            name: "온라인 주문 상품 출고 대기",
+            badge: "대기",
+            badgeClass: "live",
+            desc: "주문 확인 후 아직 출고 메일이 오지 않았어요. 원하시면 송장 알림 걸어 둘게요.",
+            meta: "출고 대기 중"
+          },
+          {
+            name: "쇼핑·기관 회신 건",
+            badge: "완료",
+            badgeClass: "done",
+            desc: "직접 처리 완료하신 건으로 정리해 두었어요.",
+            meta: "처리 완료"
+          }
+        ]
+      },
+      offers: {
+        icon: "✨",
+        title: "탐색·생활 제안",
+        items: [
+          {
+            name: "안 쓰는 정기구독 정리",
+            badge: "제안",
+            badgeClass: "offer",
+            desc: "덜 쓰는 구독을 골라 주시면 해지까지 대신 진행해 드려요.",
+            meta: "탐색 탭 1순위"
+          },
+          {
+            name: "자격증 실기 시험 접수",
+            badge: "제안",
+            badgeClass: "offer",
+            desc: "인근 시험장 빈자리 일정을 찾아 원하시는 날짜로 접수 직전까지 채워 드릴 수 있어요.",
+            meta: "탐색 탭 2순위"
+          },
+          {
+            name: "공과금 자동이체 설정",
+            badge: "제안",
+            badgeClass: "offer",
+            desc: "바쁘실 때 미납 걱정 없도록 자동이체 신청을 준비해 드릴게요.",
+            meta: "탐색 탭 3순위"
+          },
+          {
+            name: "광고 메일함 비우기",
+            badge: "제안",
+            badgeClass: "offer",
+            desc: "영수증·업무 메일은 안전하게 남기고 반복되는 채용·광고 메일만 한 번에 정리할 수 있어요.",
+            meta: "탐색 탭 4순위"
+          }
+        ]
+      }
+    };
+
+    let activePart = "mounjaro";
+
+    function renderDetail(partKey) {
+      const panel = document.getElementById("detailPanel");
+      const keys = partKey === "all" ? Object.keys(PARTS) : [partKey];
+
+      let html = "";
+      keys.forEach((k, idx) => {
+        const p = PARTS[k];
+        html += `
+          <div style="${idx > 0 ? "margin-top:18px; padding-top:16px; border-top:1px solid var(--border);" : ""}">
+            <div class="detail-head">
+              <div class="detail-title"><span>${p.icon}</span><span>${p.title}</span></div>
+              <span class="detail-count">${p.items.length}건</span>
+            </div>
+            <div class="task-list">
+              ${p.items.map(it => `
+                <article class="task-item">
+                  <div class="task-top">
+                    <div class="task-name">${it.name}</div>
+                    <span class="badge ${it.badgeClass}">${it.badge}</span>
+                  </div>
+                  <p class="task-desc">${it.desc}</p>
+                  <div class="task-meta">${it.meta}</div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      });
+      panel.innerHTML = html;
+    }
+
+    function selectPart(partKey, scrollToDetail = false) {
+      activePart = partKey;
+      document.querySelectorAll("#topTabs .tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.part === partKey));
+      document.querySelectorAll("#partGrid .part-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.part === partKey));
+      document.querySelectorAll(".pin").forEach(pin => pin.classList.toggle("active", pin.dataset.part === partKey));
+      renderDetail(partKey);
+      if (scrollToDetail) document.getElementById("detailPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.querySelectorAll("[data-part]").forEach(el => {
+      el.addEventListener("click", () => {
+        const isMapOrGrid = el.classList.contains("pin") || el.classList.contains("part-btn");
+        selectPart(el.dataset.part, isMapOrGrid);
+      });
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    renderDetail(activePart);
+  </script>
+</body>
+</html>
