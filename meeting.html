@@ -166,35 +166,35 @@
         <div class="agenda-item" data-topic="delivery">
           <div>
             <div class="agenda-title">📦 해외 배송 수령 안건</div>
-            <div class="agenda-sub">현지 영업소 보관 중 · 오늘 수령 예정</div>
+            <div class="agenda-sub">수령 완료 · 후속 기록 정리로 전환</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
         <div class="agenda-item" data-topic="mail">
           <div>
             <div class="agenda-title">📬 메일·자동화 체크</div>
-            <div class="agenda-sub">12/4 아침 점검 완료 · 회신 필요 0건 · 감시 2건 가동</div>
+            <div class="agenda-sub">12/5 아침 점검 완료 · 회신 필요 0건 · 보안·결제 알림 3건</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
         <div class="agenda-item" data-topic="shopping">
           <div>
             <div class="agenda-title">🛍️ 쇼핑·굿즈 진행 상황</div>
-            <div class="agenda-sub">13.5만 · 3.7만 미만 감시 · 대리구매 후보 · 전자명함 배포</div>
+            <div class="agenda-sub">관심 2종 5분 감시 · 기준 초과 자동 제외 · 대리구매 회신 대기</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
-        <div class="agenda-item" data-topic="life">
+        <div class="agenda-item" data-topic="apps">
           <div>
-            <div class="agenda-title">✨ 생활 자동화·정기구독</div>
-            <div class="agenda-sub">오늘 11:00 발매 · 12/11 예고 · 자동이체 · 구독 정리</div>
+            <div class="agenda-title">✨ 탐색·미니앱 진행</div>
+            <div class="agenda-sub">비공개 미니앱 2종 세팅 완료 · 일일 필터링 반영 대기</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
       </div>
     </section>
 
-    <div class="footer">용훈 님 전용 피클 회의실 · 2026-12-04 기준 · 캐릭터를 누르면 대사가 바뀌어요</div>
+    <div class="footer">용훈 님 전용 피클 회의실 · 2026-12-05 기준 · 캐릭터를 누르면 대사가 바뀌어요</div>
   </div>
 
   <script>
@@ -207,20 +207,20 @@
 
     const characters = [
       { id: "goguma", name: "고구마", emoji: "🍠", x: 420, y: 235, tx: 420, ty: 235, seatX: 420, seatY: 225, speed: 2.1, bounce: 0, jumpV: 0, jumpY: 0,
-        lines: ["용훈 님, 12월 4일 회의 시작할게요!", "오늘 수령 동선대로 움직이면 돼요!", "수령인 이름 순서 꼭 확인해 주세요!", "다들 자리 잡고 집중~!"],
+        lines: ["용훈 님, 12월 5일 회의 시작할게요!", "수령 건은 마무리하고 기록 정리로 넘어갈게요!", "미니앱에 필터만 붙이면 바로 쓸 수 있어요!", "다들 자리 잡고 집중~!"],
         bubble: "용훈 님, 오늘 회의 시작할게요!", bubbleTimer: 220 },
       { id: "bunny", name: "토끼", emoji: "🐰", x: 210, y: 365, tx: 220, ty: 360, seatX: 235, seatY: 365, speed: 2.4, bounce: 1.2, jumpV: 0, jumpY: 0,
-        lines: ["현지 영업소에 잘 보관 중이에요!", "출발 전에 상태 한 번 더 볼게요!", "당근 메모지에 다 적어 뒀어요 🥕", "총총총... 오늘 수령 준비 중!"],
-        bubble: "현지 영업소 보관 중! 오늘 수령 예정!", bubbleTimer: 180 },
+        lines: ["수령 일정은 깔끔하게 끝났어요!", "이제 남은 기록만 정리하면 돼요!", "당근 메모지에 다 적어 뒀어요 🥕", "총총총... 정리 정리!"],
+        bubble: "수령 완료! 기록 정리만 남았어요!", bubbleTimer: 180 },
       { id: "bear", name: "곰돌이", emoji: "🐻", x: 615, y: 375, tx: 600, ty: 380, seatX: 605, seatY: 365, speed: 1.6, bounce: 2.4, jumpV: 0, jumpY: 0,
-        lines: ["13.5만 원 이하 매물 보고 있어요!", "3.7만 원 미만도 5분마다 확인 중~", "대리구매 후보 두 개는 정해 뒀어요!", "마지막 한 개만 골라 주세요~"],
-        bubble: "대리구매 후보 두 개 정했어요~", bubbleTimer: 160 },
+        lines: ["관심 굿즈 2종 5분마다 보고 있어요!", "기준 넘는 매물은 자동으로 걸러요!", "대리구매는 회신 기다리는 중이에요!", "좋은 매물 뜨면 바로 알려 드릴게요~"],
+        bubble: "관심 굿즈 2종 감시 중이에요~", bubbleTimer: 160 },
       { id: "fox", name: "여우", emoji: "🦊", x: 265, y: 530, tx: 280, ty: 525, seatX: 295, seatY: 505, speed: 2.2, bounce: 3.1, jumpV: 0, jumpY: 0,
-        lines: ["12/4 아침 메일 점검 끝!", "결제·안내 메일만 있었어요 ✨", "회신할 메일은 0건이에요!", "내일 새벽 05:26에도 출근할게요!"],
+        lines: ["12/5 아침 메일 점검 끝!", "보안·결제 알림 3건 확인했어요 ✨", "회신할 메일은 0건이에요!", "내일 새벽 05:26에도 출근할게요!"],
         bubble: "메일 스캔 끝! 급한 건 없어요", bubbleTimer: 190 },
       { id: "cat", name: "냥이", emoji: "🐱", x: 565, y: 530, tx: 550, ty: 525, seatX: 545, seatY: 505, speed: 2.3, bounce: 4.5, jumpV: 0, jumpY: 0,
-        lines: ["공과금 자동이체 걸어 둘까냥?", "오늘 11:00 발매 알림 준비할게요!", "12/11 발매도 메모해 뒀어요 🐾", "야옹~ 오늘도 화이팅!"],
-        bubble: "자동이체 걸어 둘까냥?", bubbleTimer: 170 }
+        lines: ["미니앱에 필터 붙일까냥?", "새 공고는 매일 자동으로 모아 드릴게요!", "기록 트래커도 준비돼 있어요 🐾", "야옹~ 오늘도 화이팅!"],
+        bubble: "미니앱 필터 붙일까냥?", bubbleTimer: 170 }
     ];
 
     const chipsEl = document.getElementById("charChips");
@@ -265,8 +265,8 @@
       ctx.fillStyle = "#334155"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "center";
       ctx.fillText("📋 오늘의 회의 안건", 420, 56);
       ctx.font = "16px sans-serif"; ctx.fillStyle = "#64748b";
-      ctx.fillText("1. 오늘 수령 동선·확인", 420, 86);
-      ctx.fillText("2. 11:00 발매 · 감시 점검", 420, 114);
+      ctx.fillText("1. 수령 기록 정리", 420, 86);
+      ctx.fillText("2. 미니앱 필터 반영", 420, 114);
       ctx.fillStyle = "#d97757"; roundRect(705, 108, 56, 48, 8); ctx.fill();
       ctx.fillStyle = "#4f9d69"; ctx.beginPath();
       ctx.ellipse(720, 86, 18, 28, -0.4, 0, Math.PI * 2);
@@ -438,10 +438,10 @@
     });
 
     const TOPIC_LINES = {
-      delivery: { goguma: "수령 일정 최종 정리 중!", bunny: "물류 거점에 보관 중이에요!", bear: "수령인 이름 꼭 확인해 주세요!", fox: "가족 비서 공유도 끝났어요!", cat: "수령 전에 한 번만 확인해요냥!" },
-      mail: { goguma: "오늘 아침 메일 점검 이상 무!", fox: "결제·안내 메일만 있었어요!", bear: "5분 감시 2건 정상 가동 중!", bunny: "밤사이 점검도 문제 없었어요!", cat: "급한 메일은 없었어요냥!" },
-      shopping: { goguma: "굿즈 진행 상황 같이 볼까요?", bear: "13.5만 이하 매물 보고 있어요!", fox: "3.7만 미만도 확인 중이에요!", bunny: "개봉 후보 12.18만 원이에요!", cat: "다음 주 발매 알림 준비할게요냥!" },
-      life: { goguma: "생활 자동화도 맡겨만 주세요!", cat: "공과금 자동이체 걸까냥?", bunny: "배송 알림도 걸어 둘 수 있어요!", bear: "구독 정리도 준비돼 있어요!", fox: "광고 메일함도 싹 비워 드릴게요!" }
+      delivery: { goguma: "수령 건 마무리하고 기록 정리 중!", bunny: "수령 일정은 끝났어요!", bear: "이제 남은 건 기록 정리뿐!", fox: "가족 비서 공유도 끝났어요!", cat: "정리하고 나면 깔끔해요냥!" },
+      mail: { goguma: "오늘 아침 3소스 스캔 이상 무!", fox: "보안·결제 알림 3건 확인했어요!", bear: "5분 감시 2건 정상 가동 중!", bunny: "회신할 메일은 0건이에요!", cat: "급한 메일은 없었어요냥!" },
+      shopping: { goguma: "굿즈 감시 상황 같이 볼까요?", bear: "관심 2종 5분마다 확인 중!", fox: "기준 넘는 매물은 자동 제외!", bunny: "대리구매는 회신 대기 중!", cat: "싼 매물 뜨면 알려 드릴게냥!" },
+      apps: { goguma: "미니앱 두 개 세팅 끝났어요!", cat: "일일 필터링 붙일까냥?", bunny: "기록 트래커도 준비됐어요!", bear: "추가 기능은 말씀만 주세요!", fox: "새 공고는 매일 자동으로 모아 드릴게요!" }
     };
 
     document.querySelectorAll(".agenda-item").forEach(item => {
