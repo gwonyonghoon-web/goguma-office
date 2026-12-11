@@ -166,35 +166,35 @@
         <div class="agenda-item" data-topic="delivery">
           <div>
             <div class="agenda-title">📦 해외 수령 건 안건</div>
-            <div class="agenda-sub">수령 완료 · 기록 정리 마무리 단계</div>
+            <div class="agenda-sub">굿즈 온라인 주문 · 배송 안내 추적 대기</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
         <div class="agenda-item" data-topic="mail">
           <div>
             <div class="agenda-title">📬 메일·자동화 체크</div>
-            <div class="agenda-sub">12/11 아침 점검 완료 · 밤사이 개인 메일·회신 대기 0건</div>
+            <div class="agenda-sub">12/12 아침 점검 완료 · 개인 메일·회신 대기 0건 · 특이 보안 이슈 없음</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
         <div class="agenda-item" data-topic="shopping">
           <div>
             <div class="agenda-title">🛍️ 쇼핑·굿즈 진행 상황</div>
-            <div class="agenda-sub">5분 재입고 감시 · 08:00·20:00 시세 확인 · 오늘 11:00 신규 발매</div>
+            <div class="agenda-sub">공식몰 재입고 5분 감시 · 중고 문의 2건 답변 대기</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
         <div class="agenda-item" data-topic="apps">
           <div>
             <div class="agenda-title">✨ 탐색·미니앱 진행</div>
-            <div class="agenda-sub">공고 미니앱 42건 최신 유지 · 진열 케이스·품번 안내 완료</div>
+            <div class="agenda-sub">채용공고 39건 일일 점검(매일 09:00) · 지원 건 결과 메일 대기</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
       </div>
     </section>
 
-    <div class="footer">용훈 님 전용 피클 회의실 · 2026-12-11 기준 · 캐릭터를 누르면 대사가 바뀌어요</div>
+    <div class="footer">용훈 님 전용 피클 회의실 · 2026-12-12 기준 · 캐릭터를 누르면 대사가 바뀌어요</div>
   </div>
 
   <script>
@@ -207,20 +207,20 @@
 
     const characters = [
       { id: "goguma", name: "고구마", emoji: "🍠", x: 420, y: 235, tx: 420, ty: 235, seatX: 420, seatY: 225, speed: 2.1, bounce: 0, jumpV: 0, jumpY: 0,
-        lines: ["용훈 님, 12월 11일 회의 시작할게요!", "오늘은 11시에 신규 발매가 있어요!", "밤사이 개인 메일은 0건으로 끝났어요!", "다들 자리 잡고 집중~!"],
-        bubble: "용훈 님, 12월 11일 회의 시작할게요!", bubbleTimer: 220 },
+        lines: ["용훈 님, 12월 12일 회의 시작할게요!", "재입고는 5분마다 보고 있어요!", "밤사이 개인 메일은 0건으로 끝났어요!", "다들 자리 잡고 집중~!"],
+        bubble: "용훈 님, 12월 12일 회의 시작할게요!", bubbleTimer: 220 },
       { id: "bunny", name: "토끼", emoji: "🐰", x: 210, y: 365, tx: 220, ty: 360, seatX: 235, seatY: 365, speed: 2.4, bounce: 1.2, jumpV: 0, jumpY: 0,
-        lines: ["수령 일정은 깔끔하게 끝났어요!", "진열 케이스 조합도 추려 뒀어요 🥕", "소품 품번까지 정리해 뒀어요!", "총총총... 마무리 마무리!"],
-        bubble: "진열 케이스 조합 추려 뒀어요!", bubbleTimer: 180 },
+        lines: ["굿즈 주문 배송 안내 기다리는 중이에요!", "문의한 매물 답변 오면 알려 드릴게요 🥕", "진열 케이스 조합도 추려 뒀어요!", "총총총... 배송 확인 배송 확인!"],
+        bubble: "굿즈 배송 안내 기다리는 중이에요!", bubbleTimer: 180 },
       { id: "bear", name: "곰돌이", emoji: "🐻", x: 615, y: 375, tx: 600, ty: 380, seatX: 605, seatY: 365, speed: 1.6, bounce: 2.4, jumpV: 0, jumpY: 0,
-        lines: ["중고 시세는 하루 두 번 확인해요!", "기준 넘는 매물은 자동으로 걸러요!", "재입고는 5분마다 보고 있어요!", "좋은 매물 뜨면 바로 알려 드릴게요~"],
-        bubble: "오늘 11시 발매도 잊지 마세요~", bubbleTimer: 160 },
+        lines: ["쇼핑몰 재입고는 5분마다 확인해요!", "기준 넘는 매물은 자동으로 걸러요!", "배송 안내는 스팸함까지 같이 봐요!", "좋은 매물 뜨면 바로 알려 드릴게요~"],
+        bubble: "재입고는 5분마다 보고 있어요!", bubbleTimer: 160 },
       { id: "fox", name: "여우", emoji: "🦊", x: 265, y: 530, tx: 280, ty: 525, seatX: 295, seatY: 505, speed: 2.2, bounce: 3.1, jumpV: 0, jumpY: 0,
-        lines: ["12/11 아침 메일 점검 끝!", "밤사이 개인 메일은 없었어요 ✨", "답장 기다리는 메일도 0건이에요!", "내일 새벽 05:26에도 출근할게요!"],
+        lines: ["12/12 아침 메일 점검 끝!", "밤사이 개인 메일은 없었어요 ✨", "특이한 보안 이슈도 없었어요!", "내일 새벽 05:26에도 출근할게요!"],
         bubble: "아침 점검 끝! 개인 메일 0건이에요", bubbleTimer: 190 },
       { id: "cat", name: "냥이", emoji: "🐱", x: 565, y: 530, tx: 550, ty: 525, seatX: 545, seatY: 505, speed: 2.3, bounce: 4.5, jumpV: 0, jumpY: 0,
-        lines: ["공고 확인은 매일 9시에 돌아간다냥!", "공고는 42건으로 최신 유지 중이다냥!", "마감 지난 공고는 바로 정리한다냥!", "야옹~ 오늘도 화이팅!"],
-        bubble: "공고 42건 최신 유지 중이다냥!", bubbleTimer: 170 }
+        lines: ["공고 확인은 매일 9시에 돌아간다냥!", "공고는 39건으로 최신 유지 중이다냥!", "지원 결과 메일도 계속 본다냥!", "야옹~ 오늘도 화이팅!"],
+        bubble: "공고 39건 최신 유지 중이다냥!", bubbleTimer: 170 }
     ];
 
     const chipsEl = document.getElementById("charChips");
@@ -265,7 +265,7 @@
       ctx.fillStyle = "#334155"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "center";
       ctx.fillText("📋 오늘의 회의 안건", 420, 56);
       ctx.font = "16px sans-serif"; ctx.fillStyle = "#64748b";
-      ctx.fillText("1. 신규 발매 시간 확인", 420, 86);
+      ctx.fillText("1. 재입고·배송 확인", 420, 86);
       ctx.fillText("2. 일일 공고·지원 관리", 420, 114);
       ctx.fillStyle = "#d97757"; roundRect(705, 108, 56, 48, 8); ctx.fill();
       ctx.fillStyle = "#4f9d69"; ctx.beginPath();
@@ -438,10 +438,10 @@
     });
 
     const TOPIC_LINES = {
-      delivery: { goguma: "수령 건은 기록 정리만 남았어요!", bunny: "정리 거의 다 됐어요!", bear: "이제 남은 건 마무리뿐!", fox: "가족 비서 공유도 끝났어요!", cat: "정리하고 나면 깔끔해요냥!" },
-      mail: { goguma: "밤사이 개인 메일 0건으로 끝났어요!", fox: "사람이 보낸 메일은 없었어요!", bear: "잠긴 내역서 하나만 확인하면 돼요!", bunny: "답장 대기 0건이에요!", cat: "급한 메일은 없었어요냥!" },
-      shopping: { goguma: "오늘 11시 발매 같이 볼까요?", bear: "시세는 하루 두 번 확인해요!", fox: "기준 넘는 매물은 자동 제외!", bunny: "어제 후보 3건 비교해 드렸어요!", cat: "11시 발매 놓치면 안 된다냥!" },
-      apps: { goguma: "일일 공고 확인 계속 돌아가요!", cat: "공고 42건 최신 유지 중이다냥!", bunny: "진열 케이스 품번도 정리했어요!", bear: "추가 기능은 말씀만 주세요!", fox: "새 공고는 바로 반영할게요!" }
+      delivery: { goguma: "굿즈 주문 배송 안내를 기다리는 중이에요!", bunny: "배송 안내 오면 바로 알려 드릴게요!", bear: "스팸함까지 같이 보고 있어요!", fox: "수령 기록 정리는 끝났어요!", cat: "배송 조회는 맡겨 달라냥!" },
+      mail: { goguma: "밤사이 개인 메일 0건으로 끝났어요!", fox: "사람이 보낸 메일은 없었어요!", bear: "특이 보안 이슈도 없었어요!", bunny: "답장 대기 0건이에요!", cat: "급한 메일은 없었어요냥!" },
+      shopping: { goguma: "재입고는 5분마다 확인해요!", bear: "중고 문의 답변 기다리는 중이에요!", fox: "기준 넘는 매물은 자동 제외!", bunny: "새벽에 후보 4건 비교해 드렸어요!", cat: "재입고 놓치면 안 된다냥!" },
+      apps: { goguma: "일일 공고 확인 계속 돌아가요!", cat: "공고 39건 최신 유지 중이다냥!", bunny: "지원 결과 메일도 보고 있어요!", bear: "추가 기능은 말씀만 주세요!", fox: "새 공고는 9시에 바로 반영할게요!" }
     };
 
     document.querySelectorAll(".agenda-item").forEach(item => {
