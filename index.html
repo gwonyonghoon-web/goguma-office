@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f6f3ee" />
   <title>고구마의 비서실</title>
-  <!-- snapshot: 2026-12-15 -->
+  <!-- snapshot: 2026-12-16 -->
   <style>
     :root {
       --bg: #f6f3ee;
@@ -415,7 +415,7 @@
         <span>고구마의 비서실</span>
       </div>
       <div class="topbar-right">
-        <div class="snapshot-pill"><span class="dot-live"></span> SNAPSHOT · 12.15</div>
+        <div class="snapshot-pill"><span class="dot-live"></span> SNAPSHOT · 12.16</div>
         <button class="theme-btn" id="themeBtn" aria-label="테마 전환">🌙</button>
       </div>
     </header>
@@ -426,11 +426,11 @@
     </div>
 
     <nav class="tabs" id="topTabs">
-      <button class="tab-btn active" data-part="all">오피스 <span class="cnt">20</span></button>
+      <button class="tab-btn active" data-part="all">오피스 <span class="cnt">21</span></button>
       <button class="tab-btn" data-part="delivery">📦 배송·수령 <span class="cnt">4</span></button>
       <button class="tab-btn" data-part="mail">📬 메일·자동화 <span class="cnt">4</span></button>
       <button class="tab-btn" data-part="shopping">🛍️ 쇼핑·굿즈 <span class="cnt">5</span></button>
-      <button class="tab-btn" data-part="offers">✨ 탐색·미니앱 <span class="cnt">7</span></button>
+      <button class="tab-btn" data-part="offers">✨ 탐색·미니앱 <span class="cnt">8</span></button>
     </nav>
 
     <section class="workspace-card">
@@ -440,15 +440,15 @@
 
       <div class="status-row">
         <span class="status-chip"><span class="dot green"></span> 가동 4파트</span>
-        <span class="status-chip"><span class="dot green"></span> 배송 이동 중</span>
+        <span class="status-chip"><span class="dot green"></span> 배송 완료·추적 종료</span>
         <span class="status-chip"><span class="dot green"></span> 답장 대기 0건</span>
         <span class="status-chip"><span class="dot amber"></span> 결제 알림 3건 확인 필요</span>
-        <span class="status-chip"><span class="dot amber"></span> 밤늦게 이슬비 가능</span>
+        <span class="status-chip"><span class="dot amber"></span> 오후부터 비 소식</span>
       </div>
 
       <div class="next-bar">
         <span class="next-badge">NEXT</span>
-        <span>오늘 09:00 채용공고 점검 · 30분마다 배송 확인 · 1시간마다 재입고 확인 · 내일 05:26 아침 브리핑</span>
+        <span>오늘 09:00 공고 확인 복구 점검 · 1시간마다 재입고 확인 · 12/21 카드 반영 확인 · 내일 05:26 아침 브리핑</span>
       </div>
 
       <div class="part-grid" id="partGrid">
@@ -462,7 +462,7 @@
           <span class="left">🛍️ 쇼핑·굿즈</span><span class="num">5</span>
         </button>
         <button class="part-btn" data-part="offers">
-          <span class="left">✨ 탐색·미니앱</span><span class="num">7</span>
+          <span class="left">✨ 탐색·미니앱</span><span class="num">8</span>
         </button>
       </div>
     </section>
@@ -562,7 +562,7 @@
     <section class="detail-card" id="detailPanel"></section>
 
     <div class="footer">
-      마지막 업데이트: 2026-12-15 05:35 KST · 고구마가 관리 중이에요
+      마지막 업데이트: 2026-12-16 05:35 KST · 고구마가 관리 중이에요
     </div>
   </div>
 
@@ -573,11 +573,11 @@
         title: "배송·수령",
         items: [
           {
-            name: "온라인 주문 집하 완료 · 국내 배송 이동 중",
-            badge: "추적 중",
-            badgeClass: "warn",
-            desc: "주문한 굿즈가 어제 저녁 집하 처리되고 국내 물류 거점을 지나 이동 중이에요. 30분마다 자동으로 상태를 확인하고 있고, 배달 출발이나 도착이 잡히면 바로 알려 드릴게요.",
-            meta: "12/14 18:24 집하 · 30분 단위 자동 추적"
+            name: "온라인 주문 굿즈 배송 완료 · 추적 종료",
+            badge: "완료",
+            badgeClass: "done",
+            desc: "어제 저녁 주문한 굿즈가 집 앞까지 무사히 도착했어요. 배송 추적은 완료로 닫았고, 받으신 물건 상태만 한 번 확인해 주시면 돼요.",
+            meta: "12/15 19:13 배송 완료 · 자동 추적 종료"
           },
           {
             name: "해외 수령 건 완료 · 후속 기록 관리",
@@ -611,14 +611,14 @@
             badge: "가동 중",
             badgeClass: "live",
             desc: "메일함 전체와 작업 노트, 코드 저장소까지 한 번에 훑고 오늘 챙길 일을 정리해 드려요. 오늘 실행도 예정대로 돌았어요.",
-            meta: "오늘 05:26 실행 완료 · 다음 실행 12/16(수) 05:26"
+            meta: "오늘 05:26 실행 완료 · 다음 실행 12/17(목) 05:26"
           },
           {
-            name: "12/15 아침·저녁 메일 점검",
+            name: "12/16 아침 메일 점검",
             badge: "완료",
             badgeClass: "done",
-            desc: "밤사이 들어온 메일을 받은함·청구 폴더·스팸함까지 전부 열어 확인했어요. 새로 온 16건은 결제 알림·공고 소식·광고가 대부분이었고, 사람이 보낸 메일은 없었어요. 오늘 저녁에도 한 번 더 훑어 볼게요.",
-            meta: "12/15 05:26 점검 · 신규 16건 · 사람 발신 0건"
+            desc: "밤사이 들어온 메일을 받은함·청구 폴더·스팸함까지 전부 열어 확인했어요. 새로 온 9건은 결제 알림·공고 소식·법정 안내가 대부분이었고, 사람이 직접 답장을 기다리는 메일은 없었어요.",
+            meta: "12/16 05:26 점검 · 신규 9건 · 사람 발신 0건"
           },
           {
             name: "구독 해지·환불 확정 · 반영 예정일 관리",
@@ -628,11 +628,11 @@
             meta: "12/14 04:11 확정 · 12/21 반영 확인 예정"
           },
           {
-            name: "보낸메일 답장 대기·저장소 점검",
-            badge: "완료",
-            badgeClass: "done",
-            desc: "최근 보낸 메일 중 답장을 기다리는 건은 없었고, 작업 노트와 코드 저장소도 함께 훑었어요. 밤사이 계정 쪽 특이 변동은 없었고, 새벽 결제 알림만 따로 확인이 필요해요.",
-            meta: "12/15 확인 · 대기 0건 · 변동 0건"
+            name: "일일 채용공고 확인 · 복구 확인 대기",
+            badge: "확인 필요",
+            badgeClass: "warn",
+            desc: "매일 09:00에 도는 공고 확인이 12/14부터 멈춰 있어요. 오늘 09:00 실행 전에 복구를 한 번 확인해 주시면 바로 다시 돌려 둘게요.",
+            meta: "12/14 이후 중단 · 복구 확인 대기"
           }
         ]
       },
@@ -648,18 +648,18 @@
             meta: "1시간 간격 · 상시 가동"
           },
           {
-            name: "최근 계정 결제 알림 확인 필요",
+            name: "최근 계정 결제·로그인 알림 확인 필요",
             badge: "확인 필요",
             badgeClass: "warn",
-            desc: "새벽에 같은 계정에서 결제 알림이 90초 안에 3건 연속으로 왔어요. 영수증 링크가 만료돼 금액은 아직 확인되지 않아서 구매내역에서 직접 확인이 필요해요. 직접 하신 결제가 아니라면 바로 알려 주세요.",
-            meta: "12/15 02:50 결제 알림 3건 · 금액 미확인"
+            desc: "새벽에 같은 계정에서 결제 알림이 90초 안에 3건 연속으로 왔고, 해외 로그인 알림도 섞여 있었어요. 영수증 링크가 만료돼 금액은 아직 확인되지 않아서 구매내역에서 직접 확인이 필요해요. 직접 하신 게 아니라면 바로 알려 주세요.",
+            meta: "12/15 02:50 결제 3건 · 금액 미확인"
           },
           {
-            name: "중고·오프라인 최저가 후보 정리",
+            name: "매장 재고·중고 최저가 후보 갱신",
             badge: "선택 대기",
             badgeClass: "warn",
-            desc: "중고 장터 후보 2건과 오프라인 매장 후보를 물건값·배송비를 합친 총액 기준으로 정리해 두었어요. 어느 쪽으로 볼지 정해 주시면 그쪽으로 좁혀 볼게요.",
-            meta: "12/12 정리 · 선택 대기"
+            desc: "최근 열어 둔 매장 재고와 중고 장터 최저가를 다시 훑어 후보를 갱신해 두었어요. 물건값·배송비를 합친 총액 기준으로 정리했으니, 어느 쪽으로 볼지 정해 주시면 그쪽으로 더 좁혀 볼게요.",
+            meta: "12/16 갱신 · 후보 선택 대기"
           },
           {
             name: "진열 케이스·계단 조합 비교",
@@ -685,15 +685,22 @@
             name: "비공개 맞춤 공고 뷰어",
             badge: "최신 유지",
             badgeClass: "live",
-            desc: "내 조건에 맞는 공고를 앱 안 비공개 미니앱으로 모아 두었어요. 마감이 지난 공고는 새 공고로 바꿔 40건을 최신으로 유지하고 있어요.",
-            meta: "총 40건 · 12/13 09:05 갱신 · 오늘 09:00 재확인"
+            desc: "내 조건에 맞는 공고를 앱 안 비공개 미니앱으로 모아 두었어요. 지금 40건을 최신으로 유지하고 있고, 자동 수집이 복구되면 새 공고도 바로 반영돼요.",
+            meta: "총 40건 · 12/13 09:05 갱신 · 자동 수집 복구 대기"
           },
           {
             name: "일일 채용공고 자동 확인",
-            badge: "가동 중",
-            badgeClass: "live",
-            desc: "매일 09:00에 같은 조건으로 새 공고를 수집해 뷰어에 반영하고, 마감이 지난 공고는 함께 정리해요. 오늘 수집도 09:00에 돌아가요.",
-            meta: "매일 09:00 수집 · 오늘 09:00 확인 예정"
+            badge: "복구 대기",
+            badgeClass: "warn",
+            desc: "매일 09:00에 같은 조건으로 새 공고를 수집해 뷰어에 반영하는 작업이 12/14부터 멈춰 있어요. 복구를 확인해 주시면 바로 다시 돌려 두고, 마감이 지난 공고도 함께 정리할게요.",
+            meta: "매일 09:00 수집 · 복구 확인 대기"
+          },
+          {
+            name: "새 공고 소식 도착 · 마감 임박",
+            badge: "확인 필요",
+            badgeClass: "warn",
+            desc: "공공기관 현장직 통합 채용 공고 소식이 어제 왔어요. 12/28 마감이라 아직 여유는 있지만, 지원할지 정해 주시면 준비물과 제출 서류까지 챙겨 둘게요.",
+            meta: "12/15 도착 · 12/28 마감"
           },
           {
             name: "추천 공고 2건 지원 완료",
@@ -727,8 +734,8 @@
             name: "오늘 날씨·생활 루틴",
             badge: "완료",
             badgeClass: "done",
-            desc: "오늘은 종일 흐리고 7~10도예요. 미세먼지가 낮아 공기는 좋은 편이지만 밤늦게 이슬비가 올 수 있어, 겉옷과 우산을 챙기는 게 좋아요. 건강 기록도 오늘치까지 비공개 화면에서 계속 관리하고 있어요.",
-            meta: "12/15 확인 · 흐림 7~10도 · 공기 좋음"
+            desc: "오늘은 흐리고 8~11도예요. 새벽엔 이슬비가 내리고 있고, 오후 2시 이후 다시 이슬비, 저녁에는 비가 예보돼 있어 우산을 챙기는 게 좋아요. 미세먼지는 좋음이라 공기는 괜찮아요. 건강 기록도 오늘치까지 비공개 화면에서 계속 관리하고 있어요.",
+            meta: "12/16 확인 · 흐림·이슬비 8~11도 · 공기 좋음"
           }
         ]
       }
