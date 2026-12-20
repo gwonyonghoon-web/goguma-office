@@ -173,7 +173,7 @@
         <div class="agenda-item" data-topic="mail">
           <div>
             <div class="agenda-title">📬 메일·자동화 체크</div>
-            <div class="agenda-sub">12/20 아침 메일 점검 완료(긴급 메일 0건·정기구독 결제 안내 1건) · 환불 확정(카드 반영 내일 12/21 확인) · 일일 공고 수집 정상 가동 중</div>
+            <div class="agenda-sub">12/21 아침 메일 점검 완료(긴급 메일 0건·소식지·광고 메일만 수신) · 환불 확정(카드 반영 오늘 10:05 확인 예정) · 일일 공고 수집 정상 가동 중</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
@@ -187,14 +187,14 @@
         <div class="agenda-item" data-topic="apps">
           <div>
             <div class="agenda-title">✨ 탐색·미니앱 진행</div>
-            <div class="agenda-sub">공고 뷰어 38건 최신 유지(일일 수집 정상 가동) · 오늘 마감 3건 안내 · 새 후보 2건 반영 대기 · 추천 4건 검토·지원 대기 · 지원 메일 회신 대기</div>
+            <div class="agenda-sub">공고 뷰어 40건 최신 정리 중(일일 수집 정상 가동) · 오늘 마감 2건 안내 · 새 후보 2건 반영 대기 · 추천 4건 검토·지원 대기 · 지원 메일 회신 대기</div>
           </div>
           <span class="agenda-tag">안건 브리핑</span>
         </div>
       </div>
     </section>
 
-    <div class="footer">용훈 님 전용 피클 회의실 · 2026-12-20 기준 · 캐릭터를 누르면 대사가 바뀌어요</div>
+    <div class="footer">용훈 님 전용 피클 회의실 · 2026-12-21 기준 · 캐릭터를 누르면 대사가 바뀌어요</div>
   </div>
 
   <script>
@@ -207,20 +207,20 @@
 
     const characters = [
       { id: "goguma", name: "고구마", emoji: "🍠", x: 420, y: 235, tx: 420, ty: 235, seatX: 420, seatY: 225, speed: 2.1, bounce: 0, jumpV: 0, jumpY: 0,
-        lines: ["용훈 님, 12월 20일 회의 시작할게요!", "재입고는 1시간마다 보고 있어요!", "오늘 마감 공고 3건 한번 챙겨 보세요!", "다들 자리 잡고 집중~!"],
-        bubble: "용훈 님, 12월 20일 회의 시작할게요!", bubbleTimer: 220 },
+        lines: ["용훈 님, 12월 21일 회의 시작할게요!", "재입고는 1시간마다 보고 있어요!", "오늘 마감 공고 2건 한번 챙겨 보세요!", "다들 자리 잡고 집중~!"],
+        bubble: "용훈 님, 12월 21일 회의 시작할게요!", bubbleTimer: 220 },
       { id: "bunny", name: "토끼", emoji: "🐰", x: 210, y: 365, tx: 220, ty: 360, seatX: 235, seatY: 365, speed: 2.4, bounce: 1.2, jumpV: 0, jumpY: 0,
-        lines: ["지금 2도에 새벽 이슬비가 곧 그쳐요!", "낮엔 가랑비, 최고 6도로 쌀쌀해요!", "미세먼지는 좋음이에요!", "총총총... 출발 전에 재고 다시 확인!"],
-        bubble: "지금 2도에 새벽 이슬비가 곧 그쳐요!", bubbleTimer: 180 },
+        lines: ["지금 2도에 체감은 영하예요!", "낮엔 맑고 최고 7도예요!", "미세먼지는 좋음이에요!", "총총총... 출발 전에 재고 다시 확인!"],
+        bubble: "지금 2도에 체감은 영하예요!", bubbleTimer: 180 },
       { id: "bear", name: "곰돌이", emoji: "🐻", x: 615, y: 375, tx: 600, ty: 380, seatX: 605, seatY: 365, speed: 1.6, bounce: 2.4, jumpV: 0, jumpY: 0,
         lines: ["공식몰 재입고는 1시간마다 확인해요!", "밤사이 새로 열린 품목은 없었어요!", "진열 용품 후보랑 매장 재고 정리 끝났어요!", "좋은 매물 뜨면 바로 알려 드릴게요~"],
         bubble: "재입고는 1시간마다 보고 있어요!", bubbleTimer: 160 },
       { id: "fox", name: "여우", emoji: "🦊", x: 265, y: 530, tx: 280, ty: 525, seatX: 295, seatY: 505, speed: 2.2, bounce: 3.1, jumpV: 0, jumpY: 0,
-        lines: ["12/20 아침 메일 점검 끝!", "밤사이 급한 메일은 없었어요!", "환불 카드 반영은 내일 12/21에 볼게요!", "내일 새벽 05:26에도 출근할게요!"],
+        lines: ["12/21 아침 메일 점검 끝!", "밤사이 급한 메일은 없었어요!", "환불 카드 반영은 오늘 10:05에 볼게요!", "내일 새벽 05:26에도 출근할게요!"],
         bubble: "아침 점검 끝! 밤사이 급한 메일은 없었어요", bubbleTimer: 190 },
       { id: "cat", name: "냥이", emoji: "🐱", x: 565, y: 530, tx: 550, ty: 525, seatX: 545, seatY: 505, speed: 2.3, bounce: 4.5, jumpV: 0, jumpY: 0,
-        lines: ["공고 수집은 정상으로 잘 돌고 있다냥!", "공고 38건 최신으로 관리 중이라냥!", "오늘 마감 공고 3건 있으니 챙겨 달라냥!", "야옹~ 오늘도 화이팅!"],
-        bubble: "오늘 마감 공고 3건 있으니 챙겨 달라냥!", bubbleTimer: 170 }
+        lines: ["공고 수집은 정상으로 잘 돌고 있다냥!", "공고 40건 정리해서 최신으로 맞출 거라냥!", "오늘 마감 공고 2건 있으니 챙겨 달라냥!", "야옹~ 오늘도 화이팅!"],
+        bubble: "오늘 마감 공고 2건 있으니 챙겨 달라냥!", bubbleTimer: 170 }
     ];
 
     const chipsEl = document.getElementById("charChips");
@@ -439,9 +439,9 @@
 
     const TOPIC_LINES = {
       delivery: { goguma: "생필품 주문 도착 확인 중이에요!", bunny: "도착하면 바로 알려 드릴게요!", bear: "새로 뜬 배송 건은 이 1건이에요~", fox: "해외 수령 건은 기록 정리 중이에요!", cat: "배송 조회는 맡겨 달라냥!" },
-      mail: { goguma: "아침 메일 점검 끝났어요!", fox: "밤사이 급한 메일은 없었어요!", bear: "환불 반영은 내일 12/21에 확인해요!", bunny: "정기구독 결제 안내 1건은 확인했어요!", cat: "광고 메일만 왔어요냥!" },
+      mail: { goguma: "아침 메일 점검 끝났어요!", fox: "밤사이 급한 메일은 없었어요!", bear: "환불 반영은 오늘 10:05에 확인해요!", bunny: "소식지·광고 메일만 들어왔어요!", cat: "급한 메일은 없었다냥!" },
       shopping: { goguma: "공식몰 재입고는 계속 보고 있어요!", bear: "신규 재입고는 아직 없었어요!", fox: "진열 용품 후보랑 시세 정리 끝났어요!", bunny: "매장 재고 안내도 마쳤어요!", cat: "출발 전에 재고 다시 확인한다냥!" },
-      apps: { goguma: "공고 뷰어 38건 관리 중이에요!", cat: "오늘 마감 공고 3건 챙겨 달라냥!", bunny: "일일 공고 수집은 정상 가동 중이에요!", bear: "추천 공고 4건 검토·지원 대기 중이에요!", fox: "내일 환불 반영도 잊지 않을게요!" }
+      apps: { goguma: "공고 뷰어 40건 관리 중이에요!", cat: "오늘 마감 공고 2건 챙겨 달라냥!", bunny: "일일 공고 수집은 정상 가동 중이에요!", bear: "추천 공고 4건 검토·지원 대기 중이에요!", fox: "오늘 10:05 환불 반영도 잊지 않을게요!" }
     };
 
     document.querySelectorAll(".agenda-item").forEach(item => {
